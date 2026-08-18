@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Icono de la pestaña del navegador -->
+    <link rel="icon" href="assets/icon/logo.png" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona 4 Golden | Investigation Team</title>
+    
+    <!-- Fuente Oswald para los títulos y textos de interfaz -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Enlace a nuestros estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- WIDGETS FLOTANTES: BGM Y MODO TV WORLD -->
+    <div class="p4-tv-player">
+        <!-- Pantalla CRT -->
+        <div class="tv-screen">
+            <div class="scanlines"></div>
+            <div class="tv-screen-header">
+                <span id="tv-channel" class="channel-badge">CH.01</span>
+                <span id="tv-status" class="status-badge">STANDBY</span>
+            </div>
+            <div class="tv-screen-body">
+                <p id="tv-track-title" class="track-title">SHADOW WORLD</p>
+            </div>
+        </div>
+
+        <!-- Controles tipo sintonizador -->
+        <div class="tv-controls">
+            <button id="bgm-prev-btn" class="p4-tv-btn" title="Anterior">⏮</button>
+            <button id="bgm-play-btn" class="p4-tv-btn play-btn">▶ PLAY</button>
+            <button id="bgm-next-btn" class="p4-tv-btn" title="Siguiente">⏭</button>
+            <button id="tv-mode-btn" class="p4-tv-btn tv-toggle-btn">TV WORLD</button>
+        </div>
+    </div>
+
+    <!-- Fondo de "ruido de TV" -->
+    <div class="tv-static-overlay"></div>
+
+    <!-- CABECERA CON EL LOGO EN LA PÁGINA -->
+    <header class="p4-header">
+        <img src="assets/icon/logo.png" alt="Persona 4 Golden Logo" class="p4-logo">
+        <h1>INVESTIGATION TEAM</h1>
+        <p class="subtitle">Welcome to the Midnight Channel</p>
+    </header>
+
+    <!-- Vista Principal: Cuadrícula de Cartas -->
+    <main id="main-view" class="container">
+        <div id="character-grid">
+            <!-- Las secciones por categoría y sus cartas se generarán desde JS -->
+        </div>
+    </main>
+
+    <!-- Vista de Detalles: Se mostrará al hacer clic en un personaje -->
+    <section id="detail-view" class="hidden">
+        <button id="back-btn" class="p4-button">◄ VOLVER</button>
+        
+        <div class="detail-content" id="character-profile">
+            <!-- La información del personaje se inyectará aquí -->
+        </div>
+    </section>
+
+    <!-- Enlace a nuestro script de JS al final del body -->
+    <script src="script.js" defer></script>
+</body>
+</html>

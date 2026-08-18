@@ -1,0 +1,888 @@
+/* =========================================
+   VARIABLES DE COLOR Y FUENTE (Estética P4G)
+   ========================================= */
+:root {
+    --p4-yellow: #FBD913;
+    --p4-mustard: #D4B000;
+    --p4-black: #1A1A1A;
+    --p4-white: #F4F4F4;
+    --p4-gray: #4A4A4A;
+    
+    /* Variables de tipografía */
+    --font-main: 'Oswald', sans-serif;
+}
+
+/* =========================================
+   RESET Y ESTILOS BASE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--p4-yellow);
+    /* Trama de puntos (halftone) usando gradientes */
+    background-image: 
+        radial-gradient(var(--p4-mustard) 15%, transparent 16%),
+        radial-gradient(var(--p4-mustard) 15%, transparent 16%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    
+    color: var(--p4-black);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* =========================================
+   TIPOGRAFÍA Y ENCABEZADOS
+   ========================================= */
+.p4-header {
+    text-align: center;
+    padding: 20px 0 10px 0;
+    background-color: var(--p4-black);
+    color: var(--p4-yellow);
+    /* Borde inferior para darle el estilo P4 */
+    border-bottom: 8px solid var(--p4-white);
+    transform: skewY(-2deg); /* Inclinación característica de los menús de P4 */
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.p4-header h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.p4-header .subtitle {
+    color: var(--p4-white);
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.p4-logo {
+    max-width: 250px; /* Ajusta el tamaño según tu preferencia */
+    height: auto;
+    display: block;
+    margin: 0 auto 15px auto;
+    filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.8));
+    transition: transform 0.2s ease;
+}
+
+.p4-logo:hover {
+    transform: scale(1.05) skewX(-4deg);
+}
+
+/* =========================================
+   CONTENEDORES Y UTILIDADES
+   ========================================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Esta clase es la clave para nuestra "Single Page Application" */
+.hidden {
+    display: none !important;
+}
+
+/* Botón base estilo P4 */
+.p4-button {
+    background-color: var(--p4-black);
+    color: var(--p4-white);
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.p4-button:hover {
+    background-color: var(--p4-white);
+    color: var(--p4-black);
+    transform: scale(1.05);
+}
+
+/* =========================================
+   CUADRÍCULA DE PERSONAJES (GRID)
+   ========================================= */
+.grid {
+    display: grid;
+    /* Al usar un valor fijo en píxeles (260px) en lugar de minmax con 1fr, 
+       garantizamos que NINGUNA columna se estire más que las demás */
+    grid-template-columns: repeat(auto-fill, 260px); 
+    gap: 30px;
+    justify-content: flex-start; /* Mantiene las cartas alineadas a la izquierda */
+}
+
+.character-card {
+    background-color: var(--p4-black);
+    color: var(--p4-white);
+    padding: 30px 20px;
+    border: 4px solid var(--p4-black);
+    cursor: pointer;
+    position: relative;
+    transform: skewX(-5deg); /* Inclinación lateral P4 */
+    transition: all 0.3s ease;
+    box-shadow: 5px 5px 0px var(--p4-mustard);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.character-card:hover {
+    background-color: var(--p4-white);
+    color: var(--p4-black);
+    border-color: var(--p4-black);
+    transform: skewX(-5deg) translateY(-10px);
+    box-shadow: 10px 10px 0px var(--p4-black);
+}
+
+.char-name {
+    font-size: 2rem;
+    font-style: italic;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.char-arcana {
+    font-size: 1.2rem;
+    color: var(--p4-yellow);
+    background-color: var(--p4-black);
+    padding: 2px 10px;
+    letter-spacing: 2px;
+}
+
+.character-card:hover .char-arcana {
+    color: var(--p4-black);
+    background-color: var(--p4-yellow);
+}
+
+/* =========================================
+   VISTA DE DETALLES
+   ========================================= */
+#detail-view {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 120px 20px; /* 120px de espacio libre en el fondo */
+}
+
+#back-btn {
+    margin-bottom: 30px;
+}
+
+.profile-header h2 {
+    font-size: 4rem;
+    font-style: italic;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0px var(--p4-white);
+}
+
+.arcana-tag {
+    display: inline-block;
+    background-color: var(--p4-black);
+    color: var(--p4-yellow);
+    font-size: 1.5rem;
+    padding: 5px 15px;
+    transform: skewX(-10deg);
+    margin: 10px 0 30px 0;
+}
+
+.profile-info {
+    background-color: var(--p4-white);
+    border: 4px solid var(--p4-black);
+    padding: 30px;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    box-shadow: 10px 10px 0px var(--p4-black);
+}
+
+.profile-info strong {
+    font-size: 1.4rem;
+    color: var(--p4-mustard);
+    text-transform: uppercase;
+}
+
+.bio-text {
+    margin-top: 20px;
+    font-family: sans-serif; /* Usamos una fuente más legible para párrafos largos */
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   IMÁGENES EN LA CUADRÍCULA (GRID)
+   ========================================= */
+.card-image-container {
+    width: 100%;
+    height: 250px;
+    background-color: var(--p4-yellow);
+    border-bottom: 4px solid var(--p4-black);
+    margin-bottom: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.grid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top; /* Centra la imagen en la cara del personaje */
+    transition: transform 0.3s ease;
+    /* Efecto semitransparente o grisáceo hasta que haces hover */
+    filter: grayscale(50%) contrast(120%);
+}
+
+.character-card:hover .grid-img {
+    transform: scale(1.1);
+    filter: grayscale(0%) contrast(100%);
+}
+
+/* =========================================
+   LAYOUT DE LA VISTA DE DETALLES (REVISADO)
+   ========================================= */
+#detail-view {
+    max-width: 1200px; /* Aumentamos el ancho máximo para más espacio */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#back-btn {
+    margin-bottom: 30px;
+}
+
+/* Contenedor principal de la vista de detalles */
+.profile-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 100px; /* Margen extra bajo la composición */
+}
+
+/* --- Columna Izquierda: Las Imágenes (Balanced) --- */
+.profile-visuals {
+    flex: 1.5;
+    min-width: 350px;
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    min-height: 580px; /* Ligero aumento para evitar que las sombras toquen el borde */
+    padding-bottom: 20px;
+}
+
+/* La carta del tarot: Movida a la IZQUIERDA y ladeada */
+.tarot-card-img {
+    position: absolute;
+    bottom: 40px; /* Separada del fondo */
+    left: 0; /* Pegada a la izquierda */
+    width: 230px; /* Tamaño generoso */
+    height: auto;
+    opacity: 0.95;
+    transform: rotate(-15deg); /* Ángulo dinámico negativo */
+    z-index: 1; /* Al fondo */
+    border: 4px solid var(--p4-white);
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.4);
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: sepia(20%) contrast(110%);
+}
+
+/* El personaje: Movido a la DERECHA, más grande y ladeado opuestamente */
+.character-img {
+    position: relative; /* En el flujo de la columna visuals */
+    z-index: 2; /* Encima de la carta */
+    max-width: 85%; /* No ocupa todo el ancho */
+    height: auto;
+    max-height: 600px; /* Alto máximo */
+    margin-left: auto; /* Empuja el personaje a la derecha del contenedor visuals */
+    margin-bottom: -10px; /* Un poco de overlap controlado */
+    object-fit: contain;
+    filter: drop-shadow(10px 10px 0px var(--p4-black)); /* Sombra recortada P4 */
+    transform: rotate(5deg) scale(1); /* Ángulo dinámico positivo y escala base */
+    transform-origin: bottom center; /* La rotación y escala nacen de abajo */
+    transition: transform 0.3s ease;
+}
+
+/* Efectos de Hover interactivos en la composición visual */
+.profile-visuals:hover .tarot-card-img {
+    transform: rotate(-10deg) translateY(-20px) scale(1.03);
+    filter: sepia(0%) contrast(100%);
+}
+
+.profile-visuals:hover .character-img {
+    transform: rotate(2deg) scale(1.02);
+}
+
+/* --- Columna Derecha: Información --- */
+.profile-data {
+    flex: 1; /* Le damos menos espacio relativo para equilibrar */
+    min-width: 300px;
+}
+
+.profile-header h2 {
+    font-size: 3.5rem; /* Ajuste ligero de tamaño */
+    font-style: italic;
+    text-transform: uppercase;
+    text-shadow: 4px 4px 0px var(--p4-white);
+    margin-bottom: -10px; /* Pegamos el Arcano al nombre */
+}
+
+.arcana-tag {
+    display: inline-block;
+    background-color: var(--p4-black);
+    color: var(--p4-yellow);
+    font-size: 1.4rem;
+    padding: 3px 12px;
+    transform: skewX(-10deg);
+    margin: 10px 0 25px 0;
+}
+
+.profile-info {
+    background-color: var(--p4-white);
+    border: 4px solid var(--p4-black);
+    padding: 25px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    box-shadow: 10px 10px 0px var(--p4-black);
+}
+
+.profile-info strong {
+    font-size: 1.3rem;
+    color: var(--p4-mustard);
+    text-transform: uppercase;
+}
+
+.bio-text {
+    margin-top: 15px;
+    font-family: sans-serif;
+    font-size: 1rem;
+}
+
+/* =========================================
+   EFECTOS DE TV (Midnight Channel)
+   ========================================= */
+
+/* 1. Líneas horizontales (Scanlines) y parpadeo */
+.tv-static-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* 'pointer-events: none' es VITAL para que la estática 
+       no bloquee tus clics en los botones y cartas */
+    pointer-events: none; 
+    z-index: 9999;
+    
+    /* Creamos las líneas horizontales típicas de TV antigua */
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0) 50%,
+        rgba(0, 0, 0, 0.1) 50%,
+        rgba(0, 0, 0, 0.1)
+    );
+    background-size: 100% 6px;
+    
+    /* Animación de ruido de estática */
+    animation: tv-flicker 0.15s infinite alternate;
+}
+
+/* 2. Sombra en los bordes (Viñeta de monitor CRT) */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9998;
+    /* Sombrea los bordes de la pantalla */
+    background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.5) 150%);
+}
+
+/* 3. Animación de parpadeo */
+@keyframes tv-flicker {
+    0% {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0.95;
+        transform: translateY(1px); /* Pequeño salto vertical */
+    }
+}
+
+/* =========================================
+   EFECTO DE TRANSICIÓN SUTIL (MIDNIGHT CHANNEL)
+   ========================================= */
+.tv-static-overlay.flash {
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.3),
+        rgba(0, 0, 0, 0.3) 2px,
+        rgba(255, 255, 255, 0.2) 2px,
+        rgba(255, 255, 255, 0.2) 4px
+    ) !important;
+    opacity: 0.4 !important; /* Opacidad atenuada */
+    animation: tv-glitch 0.2s ease-in-out !important; /* Duración reducida y sin parpadeos agresivos */
+}
+
+@keyframes tv-glitch {
+    0% { transform: translate(0, 0); filter: brightness(1.05); }
+    33% { transform: translate(-3px, 2px); filter: brightness(0.95); }
+    66% { transform: translate(3px, -1px); filter: brightness(1.1); }
+    100% { transform: translate(0, 0); filter: brightness(1); }
+}
+
+/* =========================================
+   SECCIONES Y CATEGORÍAS DE PERSONAJES
+   ========================================= */
+.category-section {
+    margin-bottom: 60px;
+}
+
+.category-title {
+    display: inline-block;
+    background-color: var(--p4-black);
+    color: var(--p4-yellow);
+    font-size: 2.2rem;
+    font-style: italic;
+    padding: 8px 30px;
+    transform: skewX(-8deg);
+    margin-bottom: 25px;
+    box-shadow: 6px 6px 0px var(--p4-white);
+    border: 3px solid var(--p4-white);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   PESTAÑAS DE SELECCIÓN DE PERSONAJE DUAL
+   ========================================= */
+.subchar-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background-color: var(--p4-black);
+    color: var(--p4-white);
+    border: 2px solid var(--p4-white);
+    padding: 8px 16px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-style: italic;
+    cursor: pointer;
+    transform: skewX(-10deg);
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: var(--p4-mustard);
+    color: var(--p4-black);
+}
+
+.tab-btn.active {
+    background-color: var(--p4-white);
+    color: var(--p4-black);
+    border-color: var(--p4-black);
+    box-shadow: 4px 4px 0px var(--p4-black);
+    font-weight: bold;
+}
+
+/* =========================================
+   WIDGETS FLOTANTES (ESQUINA SUPERIOR DERECHA)
+   ========================================= */
+.top-widgets {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.bgm-container {
+    display: flex;
+    gap: 4px;
+}
+
+.p4-widget-btn, .p4-widget-select {
+    background-color: var(--p4-black);
+    color: var(--p4-yellow);
+    border: 2px solid var(--p4-white);
+    padding: 8px 14px;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-style: italic;
+    cursor: pointer;
+    transform: skewX(-8deg);
+    box-shadow: 3px 3px 0px var(--p4-white);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.p4-widget-btn:hover, .p4-widget-select:hover {
+    background-color: var(--p4-white);
+    color: var(--p4-black);
+}
+
+/* =========================================
+   ESTILO MODO TV WORLD (DARK / RED MODE)
+   ========================================= */
+body.tv-world-mode {
+    --p4-yellow: #d31221; /* Cambia el amarillo de fondo por rojo TV World */
+    background-color: #0d0203 !important;
+    color: #ffffff;
+}
+
+body.tv-world-mode .category-title {
+    background-color: #4a0007;
+    color: #ffffff;
+    border-color: #d31221;
+    box-shadow: 6px 6px 0px #d31221;
+}
+
+body.tv-world-mode .character-card {
+    border-color: #d31221;
+    box-shadow: 5px 5px 0px #d31221;
+}
+
+body.tv-world-mode .p4-widget-btn.tv-toggle-btn {
+    background-color: #d31221;
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 3px 3px 0px #ffffff;
+}
+
+/* =========================================
+   REPRODUCTOR MINI TV PERSONA 4 GOLDEN
+   ========================================= */
+
+.p4-tv-player {
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #000000;
+  border: 3px solid #ffffff;
+  outline: 3px solid #fbd913;
+  padding: 10px;
+  box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.8);
+  transform: skewX(-8deg); /* Inclinación clásica Persona 4 */
+  max-width: 340px;
+}
+
+/* Pantalla CRT */
+.tv-screen {
+  position: relative;
+  background: #111115;
+  border: 2px solid #555555;
+  padding: 8px 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+/* Efecto Scanlines CRT */
+.scanlines {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.35) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tv-screen-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  z-index: 3;
+  position: relative;
+}
+
+.channel-badge {
+  color: #fbd913;
+  font-weight: bold;
+}
+
+.status-badge {
+  color: #ff3333;
+  font-weight: bold;
+  animation: blink 1.2s infinite;
+}
+
+.status-badge.playing {
+  color: #00ff66;
+  animation: none;
+}
+
+.tv-screen-body {
+  z-index: 3;
+  position: relative;
+}
+
+.track-title {
+  font-family: 'Oswald', sans-serif;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 2px 2px 0px #000;
+}
+
+/* Botones de Control */
+.tv-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.p4-tv-btn {
+  background: #1a1a1a;
+  color: #fbd913;
+  border: 2px solid #ffffff;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-shadow: 1px 1px 0px #000;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.p4-tv-btn:hover {
+  background: #fbd913;
+  color: #000000;
+  text-shadow: none;
+  transform: translateY(-2px);
+}
+
+.p4-tv-btn:active {
+  transform: translateY(0);
+}
+
+.play-btn {
+  flex-grow: 1;
+}
+
+.tv-toggle-btn {
+  background: #2a2a2a;
+  color: #ffffff;
+  border-color: #fbd913;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* =========================================
+   BADGES DE FICHA TÉCNICA
+   ========================================= */
+.p4-stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-badge {
+    background-color: var(--p4-black);
+    color: var(--p4-white);
+    border: 2px solid var(--p4-white);
+    padding: 6px 12px;
+    font-size: 0.95rem;
+    font-family: var(--font-main);
+    text-transform: uppercase;
+    transform: skewX(-8deg); /* Inclinación clásica */
+    box-shadow: 3px 3px 0px var(--p4-mustard);
+}
+
+.stat-badge span:first-child {
+    color: var(--p4-yellow);
+    margin-right: 5px;
+    font-style: italic;
+}
+
+/* =========================================
+   ADAPTATIVO / RESPONSIVE DESIGN
+   ========================================= */
+
+/* --- TABLETS Y PANTALLAS MEDIANAS (< 992px) --- */
+@media (max-width: 992px) {
+  .grid {
+    justify-content: center; /* Centra las cartas cuando se reducen las columnas */
+  }
+
+  .profile-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .profile-visuals {
+    width: 100%;
+    min-width: unset;
+    min-height: 450px;
+    justify-content: center;
+  }
+
+  .profile-data {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* --- MÓVILES Y PANTALLAS PEQUEÑAS (< 768px) --- */
+@media (max-width: 768px) {
+  /* Cabecera y Logo */
+  .p4-header {
+    margin-bottom: 1.5rem;
+    padding: 15px 10px;
+  }
+
+  .p4-logo {
+    max-width: 180px;
+  }
+
+  .p4-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .p4-header .subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+
+  .category-title {
+    font-size: 1.5rem;
+    padding: 6px 18px;
+  }
+
+  /* Reproductor Mini TV: Pasa de flotante fijo a bloque relativo centrado */
+  .p4-tv-player {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin: 15px auto 25px auto;
+    max-width: 90%;
+    transform: skewX(-5deg);
+  }
+
+  /* Cuadrícula de Cartas */
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .character-card {
+    padding: 20px 15px;
+  }
+
+  /* Vista de Detalle de Personajes */
+  #detail-view {
+    padding-bottom: 60px;
+  }
+
+  .profile-header h2 {
+    font-size: 2.5rem;
+  }
+
+  .arcana-tag {
+    font-size: 1.1rem;
+  }
+
+  .profile-visuals {
+    min-height: 380px;
+  }
+
+  .tarot-card-img {
+    width: 160px;
+    bottom: 20px;
+  }
+
+  .character-img {
+    max-height: 400px;
+  }
+}
+
+/* --- MÓVILES MUY PEQUEÑOS (< 480px) --- */
+@media (max-width: 480px) {
+  .p4-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+  }
+
+  .card-image-container {
+    height: 180px;
+  }
+
+  .char-name {
+    font-size: 1.2rem;
+  }
+
+  .char-arcana {
+    font-size: 0.8rem;
+    padding: 2px 6px;
+  }
+
+  .profile-visuals {
+    min-height: 300px;
+  }
+
+  .tarot-card-img {
+    width: 120px;
+    bottom: 10px;
+  }
+
+  .character-img {
+    max-height: 300px;
+  }
+
+  .profile-info {
+    padding: 15px;
+    font-size: 1rem;
+  }
+
+  .subchar-tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
